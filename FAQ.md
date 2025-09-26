@@ -1,4 +1,4 @@
-##Core Concepts
+## Core Concepts
 1. What is Daphne and how does a self-synchronizing byte stream cipher work? (Explain the cryptographic concept in approachable terms.)
 2. How is Daphne different from other stream ciphers? (Highlight unique properties like self-synchronization, error recovery, and design goals.)
 
