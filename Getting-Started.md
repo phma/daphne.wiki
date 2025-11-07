@@ -78,11 +78,13 @@ This script:
 ### Command Line
 
 ```bash
-# Encrypt a file
-cargo run -- encrypt --key <keyfile> --input plaintext.txt --output ciphertext.bin
+# Encipher an input stream
+## Listen with netcat, pipe incoming stream into encryptor, send result back out
+nc -l -p 9000 | cargo run -- encrypt --key <keyfile> | nc -l -p 10000
 
-# Decrypt a file
-cargo run -- decrypt --key <keyfile> --input ciphertext.bin --output decrypted.txt
+# Decipher an input stream
+## Listen with netcat, pipe incoming stream into decipher mode, send result back out
+nc -l -p 9001 | cargo run -- decrypt --key <keyfile> | nc -l -p 10001
 ```
 
 ### As a Library
