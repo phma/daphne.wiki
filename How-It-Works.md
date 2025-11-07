@@ -31,7 +31,7 @@ Plaintext → [Accumulator] ← [Shift Register]
 
 ## The Gantlope
 
-The core of Daphne is the "gantlope" - a process where the accumulator runs between the key and the shift register. This produces two keystream bytes that are used to encrypt the plaintext.
+The core of Daphne is the "gantlope" - a process where the accumulator runs in both directions between the key and the shift register, using the S-box and two multiplications. This produces two keystream bytes that are used to encrypt the plaintext.
 
 ### Process Steps
 
@@ -40,8 +40,8 @@ The core of Daphne is the "gantlope" - a process where the accumulator runs betw
 3. **Keystream Generation**: Two keystream bytes are produced
 4. **Encryption**: Plaintext is encrypted using:
    - First multiplication with keystream byte 1
-   - Second multiplication with keystream byte 2
    - S-box substitution
+   - Second multiplication with keystream byte 2
 5. **Shift Register Update**: Ciphertext bytes are fed into the shift register
 
 ## Self-Synchronization
@@ -75,9 +75,9 @@ def encrypt_byte(plaintext_byte, key, shift_register, accumulator):
     keystream1, keystream2 = gantlope(accumulator, key, shift_register)
     
     # Encrypt using two multiplications and S-box
-    temp1 = multiply1(plaintext_byte, keystream1)
-    temp2 = multiply2(temp1, keystream2)
-    ciphertext_byte = sbox(temp2)
+    temp1 = multiply_257(plaintext_byte, keystream1)
+    temp2 = sbox(temp1)
+    ciphertext_byte = multiply_odd(temp2, keystream2)
     
     # Update shift register with ciphertext
     shift_register = shift_left(shift_register, ciphertext_byte)
@@ -95,9 +95,9 @@ def decrypt_byte(ciphertext_byte, key, shift_register, accumulator):
     keystream1, keystream2 = gantlope(accumulator, key, shift_register)
     
     # Decrypt using inverse S-box and divisions
-    temp2 = inverse_sbox(ciphertext_byte)
-    temp1 = divide2(temp2, keystream2)
-    plaintext_byte = divide1(temp1, keystream1)
+    temp1 = divide_odd(ciphertext_byte, keystream2)
+    temp2 = inverse_sbox(temp1)
+    plaintext_byte = divide_257(temp2, keystream1)
     
     # Update accumulator with decrypted plaintext
     accumulator = accumulator + plaintext_byte
@@ -132,7 +132,7 @@ def decrypt_byte(ciphertext_byte, key, shift_register, accumulator):
 
 ### vs. Stream Ciphers (ChaCha20)
 - **Daphne**: Self-synchronizing, recovers from errors
-- **ChaCha20**: Loses sync permanently after single error
+- **ChaCha20**: Loses sync permanently after a byte dropped or inserted
 
 ### vs. Self-Synchronizing Ciphers (CFB mode)
 - **Daphne**: Purpose-built self-sync design
@@ -146,7 +146,7 @@ def decrypt_byte(ciphertext_byte, key, shift_register, accumulator):
 - Recommended: 32 bytes (256 bits)
 
 ### Shift Register Size
-- Typical: 16-32 bytes
+- Typical: 16-32 bytes (same as key size)
 - Trade-off between security and resync time
 - Configurable based on use case
 
@@ -154,7 +154,7 @@ def decrypt_byte(ciphertext_byte, key, shift_register, accumulator):
 The S-box provides non-linear transformation essential for security. Details of the S-box construction can be found in the source code.
 
 ### Multiplication Operations
-Two different multiplication operations in a finite field provide diffusion and prevent simple cryptanalysis.
+Two different multiplication operations in finite groups provide diffusion and prevent simple cryptanalysis.
 
 ## Security Considerations
 
