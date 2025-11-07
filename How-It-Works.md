@@ -188,21 +188,23 @@ daphne = "0.1.0"  # Update with actual version
 ### Basic Usage
 
 ```rust
-use daphne::{Daphne, Key};
+use daphne::*;
 
 fn main() {
     // Create a key
-    let key = Key::from_bytes(&[0x01, 0x02, 0x03, /* ... */]);
+    let key = [0x01, 0x02, 0x03, /* ... */];
     
     // Create cipher instance
-    let mut cipher = Daphne::new(key);
+    let mut cipher = Daphne::new();
+    cipher.set_key(&key);
     
     // Encrypt data
     let plaintext = b"Hello, World!";
-    let ciphertext = cipher.encrypt(plaintext);
+    let ciphertext = cipher.encrypt(plaintext); // this doesn't work yet, encrypt takes only single bytes
     
     // Decrypt data
-    let mut decipher = Daphne::new(key);
+    let mut decipher = Daphne::new();
+    cipher.set_key(&key);
     let decrypted = decipher.decrypt(&ciphertext);
     
     assert_eq!(plaintext, &decrypted[..]);
@@ -214,14 +216,15 @@ fn main() {
 For processing data in chunks:
 
 ```rust
-use daphne::{Daphne, Key};
+use daphne::*;
 
-fn encrypt_stream(data: &[u8], key: Key) -> Vec<u8> {
-    let mut cipher = Daphne::new(key);
-    let mut ciphertext = Vec::new();
+fn encrypt_stream(data: &[u8], key: &[u8]) -> Vec<u8> {
+    let mut cipher = Daphne::new();
+    cipher.set_key(&key);
+    let mut ciphertext:Vec<u8> = Vec::new();
     
     for chunk in data.chunks(1024) {
-        let encrypted_chunk = cipher.encrypt_chunk(chunk);
+        let encrypted_chunk = cipher.encrypt_chunk(chunk); // encrypt_chunk doesn't exist
         ciphertext.extend_from_slice(&encrypted_chunk);
     }
     
@@ -234,12 +237,13 @@ fn encrypt_stream(data: &[u8], key: Key) -> Vec<u8> {
 ```rust
 use daphne::{Daphne, Key};
 
-fn decrypt_with_loss(ciphertext: &[u8], key: Key, start_pos: usize) -> Vec<u8> {
-    let mut decipher = Daphne::new(key);
+fn decrypt_with_loss(ciphertext: &[u8], key: &[u8], start_pos: usize) -> Vec<u8> {
+    let mut decipher = Daphne::new();
+    decipher.set_key(&key);
     
     // Skip to start position (simulating packet loss)
     // The cipher will resynchronize automatically
-    decipher.seek(start_pos);
+    decipher.seek(start_pos); // ?? decipher is a Daphne, not a file
     
     let plaintext = decipher.decrypt(&ciphertext[start_pos..]);
     
