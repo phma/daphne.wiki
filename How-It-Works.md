@@ -257,7 +257,7 @@ fn decrypt_with_loss(ciphertext: &[u8], key: &[u8], start_pos: usize) -> Vec<u8>
 
 ### Installation
 
-Add to your `stack.yaml` or `cabal` file:
+Add to your `package.yaml` or `cabal` file:
 
 ```yaml
 dependencies:
@@ -271,15 +271,15 @@ import Crypto.Daphne
 
 main :: IO ()
 main = do
-    -- Create a key
-    let key = keyFromBytes [0x01, 0x02, 0x03, {- ... -}]
+    -- Create a keyed Daphne
+    daph = keyDaphne [0x01, 0x02, 0x03, {- ... -}]
     
     -- Encrypt
-    let plaintext = "Hello, World!"
-    let ciphertext = encrypt key plaintext
+    plaintext = "Hello, World!"
+    (daph1, ciphertext) = listEncrypt daph plaintext
     
     -- Decrypt
-    let decrypted = decrypt key ciphertext
+    (daph2, decrypted) = listDecrypt daph ciphertext
     
     print $ plaintext == decrypted  -- True
 ```
@@ -294,7 +294,7 @@ encryptStream :: BS.ByteString -> Key -> BS.ByteString
 encryptStream input key = 
     let cipher = newCipher key
         chunks = BS.chunksOf 1024 input
-    in BS.concat $ map (encryptChunk cipher) chunks
+    in BS.concat $ map (encryptChunk cipher) chunks -- no such function as encryptChunk, do you mean listEncrypt?
 ```
 
 ## C API (Planned)
@@ -364,7 +364,7 @@ let cipher = Daphne::new_with_config(
 
 ### Rust
 ```rust
-use daphne::{Daphne, DaphneError};
+use daphne::{Daphne, DaphneError}; // ?? no such thing as DaphneError, what are you trying to do?
 
 fn encrypt_safe(data: &[u8], key: &[u8]) -> Result<Vec<u8>, DaphneError> {
     let key = Key::from_bytes(key)?;  // Validates key length
@@ -381,7 +381,7 @@ import Control.Exception
 encryptSafe :: ByteString -> ByteString -> Either DaphneError ByteString
 encryptSafe keyBytes plaintext = do
     key <- keyFromBytes keyBytes  -- May fail with Left error
-    pure $ encrypt key plaintext
+    pure $ encrypt key plaintext  -- What's a Left error? How can Daphne fail?
 ```
 
 ## Performance Considerations
@@ -397,6 +397,7 @@ encryptSafe keyBytes plaintext = do
 - Shift register: Configurable (16-32 bytes typical)
 
 ### Threading
+- Which language? Threading is different in Haskell than in Julia.
 - Each cipher instance maintains state
 - Use separate instances per thread
 - No shared state between instances
