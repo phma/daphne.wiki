@@ -77,6 +77,7 @@ This script:
 
 ### Command Line
 
+The Daphne main program doesn't encrypt a file, it runs the test vectors. I think you're thinking of WringTwistree.
 ```bash
 # Encrypt a file
 cargo run -- encrypt --key <keyfile> --input plaintext.txt --output ciphertext.bin
