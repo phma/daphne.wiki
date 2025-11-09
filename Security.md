@@ -23,7 +23,7 @@ Do not use Daphne for production systems or sensitive data until:
 
 ### Cryptographic Primitives
 
-- **S-Box**: Provides non-linear transformation
+- **S-Box**: Provides non-linear transformation, via a twisted function
 - **Multiplication Operations**: Two different operations in finite field
 - **Gantlope**: Key-dependent mixing function
 - **Accumulator**: State that depends on all previous plaintext
