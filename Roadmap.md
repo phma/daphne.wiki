@@ -203,7 +203,6 @@ Contact:
 - ✅ Security audit completion with no critical issues
 - ✅ Performance within 2x of ChaCha20
 - ✅ Test coverage >90%
-- ✅ Fuzz testing (24 hours no crashes)
 
 ### Community Metrics
 - 🎯 100+ GitHub stars
