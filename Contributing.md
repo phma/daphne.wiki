@@ -133,8 +133,8 @@ We aim to respond within 48 hours and will coordinate disclosure responsibly.
 ### 1. Core Cipher Implementation
 
 **What we need:**
-- Performance optimizations (SIMD, assembly)
-- Constant-time operation improvements
+- Performance optimizations
+- Constant-time operation improvements (if applicable)
 - Side-channel resistance enhancements
 - Platform-specific optimizations
 
@@ -146,11 +146,7 @@ We aim to respond within 48 hours and will coordinate disclosure responsibly.
 
 **Example contributions:**
 ```rust
-// Adding SIMD acceleration for gantlope operation
-#[cfg(target_feature = "avx2")]
-fn gantlope_simd(accumulator: &[u8], key: &[u8], shift_reg: &[u8]) -> [u8; 2] {
-    // Implementation here
-}
+TBD
 ```
 
 ### 2. Test Coverage
@@ -297,13 +293,13 @@ cargo clippy  # Rust
 hlint .  # Haskell
 ```
 
-4. **Update documentation** for any API changes
+4. **Update documentation** for any API changes (If applicable)
 
 5. **Add tests** for new functionality
 
 ### PR Guidelines
 
-- **Title:** Clear, concise description (e.g., "Add SIMD optimization for gantlope")
+- **Title:** Clear, concise description (e.g., "Add x64 optimization for gantlope")
 - **Description:** 
   - What changes were made
   - Why they were necessary
