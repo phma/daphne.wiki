@@ -9,7 +9,7 @@ Daphne's development roadmap, including proposed funded milestones.
 - [x] Core cipher design
 - [x] Rust implementation
 - [x] Haskell implementation
-- [x] Julia implementation (it has it's own repository)
+- [x] Julia implementation (it has its own repository)
 - [x] Basic test suite
 - [x] Cross-implementation verification
 - [x] GitHub repository setup
