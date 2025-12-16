@@ -12,6 +12,10 @@ This guide will help you install and run Daphne on your system.
 - GHC 8.10 or later
 - Stack build tool
 
+### For Julia Implementation
+- Julia 1.9 or later
+- Pkg (comes with Julia)
+
 ## Installation
 
 ### Installing Rust Implementation
@@ -59,9 +63,36 @@ stack exec daphne
 stack ghci
 ```
 
+### Installing Julia Implementation
+
+1. **Install Julia**:
+```bash
+# On Linux/macOS
+curl -fsSL https://install.julialang.org | sh
+
+# Or use your package manager
+# Ubuntu/Debian: sudo apt-get install julia
+# macOS: brew install julia
+```
+
+2. **Clone the repository**:
+```bash
+git clone https://github.com/phma/DaphneCipher.jl.git DaphneCipher
+cd daphne
+```
+
+3. **Interactive REPL**:
+```bash
+cd DaphneCipher
+julia --project -t auto
+```
+```julia
+using DaphneCipher
+```
+
 ## Running Tests
 
-To verify both implementations work correctly and produce identical output:
+To verify both Haskell and Rust implementations work correctly and produce identical output:
 
 ```bash
 ./test.sh
@@ -72,6 +103,14 @@ This script:
 2. Runs the Haskell implementation
 3. Compares outputs for consistency
 4. Checks for expected byte sequences
+
+To verify the Julia implementation works correctly:
+
+```julia
+]test
+```
+
+This runs the same test vectors as the Rust and Haskell implementations and checks for the same byte sequences.
 
 ## Basic Usage
 
