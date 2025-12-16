@@ -524,50 +524,6 @@ Contributors will be:
 
 ---
 
-## Style Guidelines
-
-### Rust
-
-- Follow `rustfmt` default configuration
-- Use `clippy` and address all warnings
-- Prefer explicit types for cryptographic operations
-- Use descriptive variable names
-- Maximum 100 characters per line
-
-### Haskell
-
-- Follow `ormolu` formatting
-- Use `hlint` suggestions
-- Prefer pure functions
-- Document type signatures
-- Use meaningful function names
-
-### Git Commits
-
-- Use present tense ("Add feature" not "Added feature")
-- First line: 50 characters or less
-- Reference issues and PRs where relevant
-- Include "Breaking:" prefix for breaking changes
-
----
-
-## License
-
-By contributing, you agree that your contributions will be licensed under the same license as the project (GPLv3).
-
----
-
-## Questions?
-
-Don't hesitate to ask questions by:
-- Opening a GitHub Discussion
-- Commenting on relevant issues
-- Reaching out to maintainers
-
-We appreciate all contributions, whether it's code, documentation, bug reports, or suggestions!
-
----
-
 ## Acknowledgments
 
 Thank you to all contributors who help make Daphne a robust, secure, and practical self-synchronizing cipher!
