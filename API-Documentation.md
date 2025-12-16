@@ -186,30 +186,6 @@ let cipher = Daphne::new_with_config(
 );
 ```
 
-## Error Handling
-
-### Rust
-```rust
-use daphne::{Daphne, DaphneError}; // ?? no such thing as DaphneError, what are you trying to do?
-
-fn encrypt_safe(data: &[u8], key: &[u8]) -> Result<Vec<u8>, DaphneError> {
-    let key = Key::from_bytes(key)?;  // Validates key length
-    let cipher = Daphne::new(key);
-    Ok(cipher.encrypt(data))
-}
-```
-
-### Haskell
-```haskell
-import Crypto.Daphne
-import Control.Exception
-
-encryptSafe :: ByteString -> ByteString -> Either DaphneError ByteString
-encryptSafe keyBytes plaintext = do
-    key <- keyFromBytes keyBytes  -- May fail with Left error
-    pure $ encrypt key plaintext  -- What's a Left error? How can Daphne fail?
-```
-
 ## Performance Considerations
 
 ### Buffer Sizes
