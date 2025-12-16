@@ -105,6 +105,11 @@ This is critical before submitting any changes to the cipher logic.
   - System information (OS, Rust/Haskell version)
   - For security issues, see [Security Policy](#security-vulnerabilities)
 
+### Cryptanalysis
+
+- There is a cryptanalysis repo at https://github.com/phma/DaphneCryptanalysis.jl
+- You can write your own cryptanalysis repo
+
 ### Suggesting Enhancements
 
 - Open an issue with the "enhancement" label
