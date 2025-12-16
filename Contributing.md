@@ -524,6 +524,23 @@ Contributors will be:
 
 ---
 
+## License
+
+By contributing, you agree that your contributions will be licensed under the same license as the project (BSD3).
+
+---
+
+## Questions?
+
+Don't hesitate to ask questions by:
+- Opening a GitHub Discussion
+- Commenting on relevant issues
+- Reaching out to maintainers
+
+We appreciate all contributions, whether it's code, documentation, bug reports, or suggestions!
+
+---
+
 ## Acknowledgments
 
 Thank you to all contributors who help make Daphne a robust, secure, and practical self-synchronizing cipher!
