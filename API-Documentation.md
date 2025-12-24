@@ -1,6 +1,6 @@
 Documentation for using Daphne in your own projects.
 
-## Rust API
+## Rust API (Planned)
 
 ### Installation
 
@@ -79,7 +79,7 @@ fn decrypt_with_loss(ciphertext: &[u8], key: &[u8], start_pos: usize) -> Vec<u8>
 }
 ```
 
-## Haskell API
+## Haskell API (Planned)
 
 ### Installation
 
