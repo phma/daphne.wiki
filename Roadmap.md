@@ -19,6 +19,7 @@ Daphne's development roadmap, including proposed funded milestones.
 
 - [ ] Wiki documentation
 - [ ] Example applications
+- [ ] Example API & bindings code
 - [ ] Community building
 - [ ] NLnet proposal submission
 
@@ -58,7 +59,7 @@ Daphne's development roadmap, including proposed funded milestones.
 
 #### Month 3
 - [ ] Profile both implementations for bottlenecks
-- [ ] Implement SIMD optimizations (x86, ARM)
+- [ ] Implement architectural specific optimizations (x86, ARM, etc.)
 - [ ] Add constant-time operations
 - [ ] Benchmark against established ciphers
 - [ ] Begin C/C++ implementation
