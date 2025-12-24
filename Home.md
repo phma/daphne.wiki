@@ -9,7 +9,6 @@ Daphne is a self-synchronizing byte stream cipher designed for secure, resilient
 - **[API Documentation](API-Documentation)** - Using Daphne in your project
 - **[Security](Security)** - Security properties and considerations
 - **[Development Roadmap](Roadmap)** - Future plans and funding goals
-- **[Contributing](Contributing)** - How to contribute to Daphne
 
 ## Key Features
 
